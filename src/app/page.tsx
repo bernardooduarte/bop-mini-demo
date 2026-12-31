@@ -194,6 +194,17 @@ export default function Dashboard() {
                 />
               </div>
 
+              {/* Toggle Alerts Button */}
+              <div className="mb-4">
+                <Button
+                  label={alertsEnabled ? 'Desativar Alertas' : 'Ativar Alertas'}
+                  variant={alertsEnabled ? 'danger' : 'secondary'}
+                  size="md"
+                  onClick={handleToggleAlerts}
+                  data-testid="toggle-alerts-button"
+                />
+              </div>
+
               <AlertDnDDemo />
             </div>
           </div>

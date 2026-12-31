@@ -8,6 +8,7 @@ type ButtonProps = {
   disabled?: boolean;
   loading?: boolean;
   onClick?: () => void;
+  'data-testid'?: string;
 };
 
 const variantClasses: Record<ButtonVariant, string> = {
@@ -29,11 +30,13 @@ export function Button({
   disabled = false,
   loading = false,
   onClick,
+  'data-testid': testId,
 }: ButtonProps) {
   return (
     <button
       onClick={onClick}
       disabled={disabled || loading}
+      data-testid={testId}
       className={`
         inline-flex items-center justify-center rounded-md font-semibold
         transition focus:outline-none focus:ring-2 focus:ring-offset-2

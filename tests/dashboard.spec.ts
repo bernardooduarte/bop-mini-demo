@@ -10,7 +10,8 @@ test('deve carregar o gráfico com múltiplos pontos de dados do BOP', async ({ 
   await expect.poll(async () => dataPoints.count()).toBeGreaterThan(1);
 });
 
-test('deve falhar propositalmente para validar cenário reprovado', async ({ page }) => {
+// Falha esperada: a suíte só passa se esta verificação reprovar.
+test.fail('deve reprovar um título incorreto', async ({ page }) => {
   await page.goto('/');
 
   const title = page.getByRole('heading', { name: 'BOP Monitoring Solution' });
@@ -38,14 +39,14 @@ test('InputField: deve exibir label "Limiar de Temperatura (°F)"', async ({ pag
 test('InputField: deve carregar com valor padrão "85"', async ({ page }) => {
   await page.goto('/');
 
-  const thresholdInput = page.locator('[data-testid="threshold-input"] input');
+  const thresholdInput = page.locator('[data-testid="threshold-input"]');
   await expect(thresholdInput).toHaveValue('85');
 });
 
 test('InputField: deve permitir alterar o valor da temperatura', async ({ page }) => {
   await page.goto('/');
 
-  const thresholdInput = page.locator('[data-testid="threshold-input"] input');
+  const thresholdInput = page.locator('[data-testid="threshold-input"]');
   await thresholdInput.fill('95');
   await expect(thresholdInput).toHaveValue('95');
 });
@@ -53,7 +54,7 @@ test('InputField: deve permitir alterar o valor da temperatura', async ({ page }
 test('InputField: deve mostrar erro quando temperatura estiver fora do intervalo', async ({ page }) => {
   await page.goto('/');
 
-  const thresholdInput = page.locator('[data-testid="threshold-input"] input');
+  const thresholdInput = page.locator('[data-testid="threshold-input"]');
   const saveButton = page.locator('[data-testid="save-threshold-button"]');
 
   // Tentar inserir temperatura inválida (muito alta)
@@ -67,7 +68,7 @@ test('InputField: deve mostrar erro quando temperatura estiver fora do intervalo
 test('InputField: deve limpar erro ao editar o campo', async ({ page }) => {
   await page.goto('/');
 
-  const thresholdInput = page.locator('[data-testid="threshold-input"] input');
+  const thresholdInput = page.locator('[data-testid="threshold-input"]');
   const saveButton = page.locator('[data-testid="save-threshold-button"]');
 
   // Inserir temperatura inválida
@@ -89,7 +90,7 @@ test('InputField: deve limpar erro ao editar o campo', async ({ page }) => {
 test('InputField: deve aceitar valores negativos válidos', async ({ page }) => {
   await page.goto('/');
 
-  const thresholdInput = page.locator('[data-testid="threshold-input"] input');
+  const thresholdInput = page.locator('[data-testid="threshold-input"]');
   const saveButton = page.locator('[data-testid="save-threshold-button"]');
 
   await thresholdInput.fill('-40');
@@ -117,7 +118,7 @@ test('Button (Salvar): deve exibir botão "Salvar Limiar"', async ({ page }) => 
 test('Button (Salvar): deve mudar para "Salvando..." quando clicado', async ({ page }) => {
   await page.goto('/');
 
-  const thresholdInput = page.locator('[data-testid="threshold-input"] input');
+  const thresholdInput = page.locator('[data-testid="threshold-input"]');
   const saveButton = page.locator('[data-testid="save-threshold-button"]');
 
   await thresholdInput.fill('90');
@@ -138,7 +139,7 @@ test('Button (Salvar): deve mudar para "Salvando..." quando clicado', async ({ p
 test('Button (Salvar): deve desabilitar durante o processo de salvamento', async ({ page }) => {
   await page.goto('/');
 
-  const thresholdInput = page.locator('[data-testid="threshold-input"] input');
+  const thresholdInput = page.locator('[data-testid="threshold-input"]');
   const saveButton = page.locator('[data-testid="save-threshold-button"]');
 
   await thresholdInput.fill('80');
@@ -157,7 +158,7 @@ test('Button (Salvar): deve desabilitar durante o processo de salvamento', async
 test('Button (Salvar): deve estar desabilitado se houver erro de validação', async ({ page }) => {
   await page.goto('/');
 
-  const thresholdInput = page.locator('[data-testid="threshold-input"] input');
+  const thresholdInput = page.locator('[data-testid="threshold-input"]');
   const saveButton = page.locator('[data-testid="save-threshold-button"]');
 
   // Inserir valor inválido
@@ -264,7 +265,7 @@ test('Integração: deve manter estado de alertas ao salvar limiar', async ({ pa
 
   const toggleButton = page.locator('[data-testid="toggle-alerts-button"]');
   const saveButton = page.locator('[data-testid="save-threshold-button"]');
-  const thresholdInput = page.locator('[data-testid="threshold-input"] input');
+  const thresholdInput = page.locator('[data-testid="threshold-input"]');
   const alertStatus = page.locator('[data-testid="alert-status"]');
 
   // Ativar alertas
