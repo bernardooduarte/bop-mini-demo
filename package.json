@@ -20,9 +20,9 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.53.0",
-    "@storybook/addon-docs": "^10.3.6",
-    "@storybook/react": "^10.3.6",
-    "@storybook/react-vite": "^10.3.6",
+    "@storybook/addon-docs": "^10.6.11",
+    "@storybook/react": "^10.6.11",
+    "@storybook/react-vite": "^10.6.11",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
@@ -30,9 +30,9 @@
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^9",
     "eslint-config-next": "16.5.3",
-    "eslint-plugin-storybook": "10.3.6",
+    "eslint-plugin-storybook": "^10.6.11",
     "msw": "^2.13.2",
-    "storybook": "^10.3.6",
+    "storybook": "^10.6.11",
     "tailwindcss": "^4",
     "typescript": "^5",
     "vite": "^6.4.2"
@@ -45,5 +45,9 @@
   },
   "include": [
     "tests/**/*.ts"
-  ]
+  ],
+  "overrides": {
+    "glob@>=9": "^15.0.20",
+    "minimatch@>=7": "^11.0.8"
+  }
 }
